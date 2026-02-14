@@ -1,0 +1,92 @@
+<%= render 'shared/navigation' %>
+
+<div class="min-h-screen py-20 px-4" data-controller="lightbox">
+  <!-- Page Header -->
+  <div class="text-center mb-16 animate-fade-in">
+    <h1 class="font-playfair text-4xl md:text-6xl font-bold text-rose-800 mb-4">
+      Our Gallery
+    </h1>
+    <div class="flex items-center justify-center gap-3 mb-6">
+      <div class="h-px w-16 bg-rose-300"></div>
+      <span class="text-2xl">📸</span>
+      <div class="h-px w-16 bg-rose-300"></div>
+    </div>
+    <p class="font-lato text-lg text-rose-600/80 max-w-lg mx-auto">
+      Moments captured, memories treasured forever
+    </p>
+  </div>
+
+  <!-- Photo Grid -->
+  <div class="max-w-6xl mx-auto">
+    <% if @memories.any? && @memories.any? { |m| m.image.attached? } %>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <% @memories.each_with_index do |memory, index| %>
+          <% if memory.image.attached? %>
+            <div class="group relative aspect-square overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer animate-fade-in-up"
+                 style="animation-delay: <%= index * 0.1 %>s"
+                 data-action="click->lightbox#open"
+                 data-lightbox-url-param="<%= rails_blob_url(memory.image) %>">
+              <%= image_tag memory.image, class: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" %>
+              
+              <!-- Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="absolute bottom-4 left-4 right-4 text-white">
+                  <h4 class="font-playfair font-bold text-lg"><%= memory.title %></h4>
+                  <p class="font-lato text-sm text-white/80"><%= memory.date&.strftime('%B %Y') %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <!-- Placeholder Gallery -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <% placeholder_images = [
+          { gradient: 'from-rose-300 to-pink-400', icon: '❤️', caption: 'First Date' },
+          { gradient: 'from-pink-300 to-purple-400', icon: '🌸', caption: 'Spring Together' },
+          { gradient: 'from-amber-300 to-orange-400', icon: '☀️', caption: 'Summer Adventures' },
+          { gradient: 'from-rose-400 to-red-400', icon: '🍂', caption: 'Fall in Love' },
+          { gradient: 'from-blue-300 to-indigo-400', icon: '❄️', caption: 'Winter Warmth' },
+          { gradient: 'from-pink-400 to-rose-500', icon: '💕', caption: 'Date Night' },
+          { gradient: 'from-purple-300 to-pink-400', icon: '✨', caption: 'Special Moments' },
+          { gradient: 'from-rose-300 to-amber-400', icon: '🌅', caption: 'Sunsets Together' }
+        ] %>
+        
+        <% placeholder_images.each_with_index do |img, index| %>
+          <div class="group relative aspect-square overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer animate-fade-in-up"
+               style="animation-delay: <%= index * 0.1 %>s">
+            <div class="w-full h-full bg-gradient-to-br <%= img[:gradient] %> flex items-center justify-center">
+              <span class="text-6xl opacity-50 group-hover:scale-125 transition-transform duration-300"><%= img[:icon] %></span>
+            </div>
+            
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-rose-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div class="absolute bottom-4 left-4 right-4 text-white text-center">
+                <h4 class="font-playfair font-bold"><%= img[:caption] %></h4>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      
+      <p class="text-center text-rose-600/60 mt-8 font-lato">
+        Upload your photos through the admin panel to see them here 💕
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Navigation -->
+  <div class="flex justify-center gap-4 mt-12">
+    <%= link_to surprise_path, class: "group inline-flex items-center gap-2 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-rose-300/50 transition-all duration-300 hover:scale-105" do %>
+      <span>A Special Surprise</span>
+      <span class="text-xl">🎁</span>
+    <% end %>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div data-lightbox-target="modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+  <button data-action="click->lightbox#close" class="absolute top-4 right-4 text-white text-4xl hover:text-rose-400 transition-colors">&times;</button>
+  <img data-lightbox-target="image" class="max-w-full max-h-full object-contain rounded-lg" />
+</div>

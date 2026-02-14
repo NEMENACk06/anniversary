@@ -1,0 +1,80 @@
+<%= render 'shared/navigation' %>
+
+<div class="min-h-screen py-20 px-4">
+  <!-- Page Header -->
+  <div class="text-center mb-16 animate-fade-in">
+    <h1 class="font-playfair text-4xl md:text-6xl font-bold text-rose-800 mb-4">
+      Our Story
+    </h1>
+    <div class="flex items-center justify-center gap-3 mb-6">
+      <div class="h-px w-16 bg-rose-300"></div>
+      <span class="text-2xl">💕</span>
+      <div class="h-px w-16 bg-rose-300"></div>
+    </div>
+    <p class="font-lato text-lg text-rose-600/80 max-w-lg mx-auto">
+      A journey of love, laughter, and beautiful memories
+    </p>
+  </div>
+
+  <!-- Timeline -->
+  <div class="max-w-4xl mx-auto relative">
+    <!-- Timeline Line -->
+    <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-rose-200 via-pink-300 to-rose-200 rounded-full hidden md:block"></div>
+    
+    <!-- Mobile Timeline Line -->
+    <div class="absolute left-8 w-1 h-full bg-gradient-to-b from-rose-200 via-pink-300 to-rose-200 rounded-full md:hidden"></div>
+
+    <% if @memories.any? %>
+      <% @memories.each_with_index do |memory, index| %>
+        <%= render 'memory_card', memory: memory, index: index %>
+      <% end %>
+    <% else %>
+      <!-- Default Memories When Database is Empty -->
+      <% default_memories = [
+        { date: '2021-02-14', title: 'The Day We Met', description: 'The moment our eyes met, I knew my life would never be the same. You smiled, and my heart found its home.' },
+        { date: '2021-06-15', title: 'Our First Trip Together', description: 'Adventure became our middle name. Every journey with you feels like discovering a new world.' },
+        { date: '2022-02-14', title: 'First Anniversary', description: 'One year of love, one year of growth, one year of us. Here\'s to many more.' },
+        { date: '2023-08-20', title: 'Moving In Together', description: 'Making a house a home with you. Every corner filled with our love and laughter.' },
+        { date: '2026-02-14', title: '5 Years Together', description: 'Five years of beautiful memories, and I fall deeper in love with you every single day.' }
+      ] %>
+      
+      <% default_memories.each_with_index do |memory, index| %>
+        <div class="relative mb-12 md:mb-16 animate-fade-in-up" style="animation-delay: <%= index * 0.2 %>s">
+          <!-- Timeline Dot -->
+          <div class="absolute left-8 md:left-1/2 transform md:-translate-x-1/2 -translate-y-1/2 top-1/2">
+            <div class="w-6 h-6 bg-rose-400 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
+              <div class="w-2 h-2 bg-white rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- Card -->
+          <div class="<%= index.even? ? 'md:mr-auto md:pr-16' : 'md:ml-auto md:pl-16' %> md:w-1/2 pl-20 md:pl-0">
+            <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-xl shadow-rose-100/50 hover:shadow-2xl hover:shadow-rose-200/50 transition-all duration-300 hover:-translate-y-1">
+              <!-- Date Badge -->
+              <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-600 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                <span>📅</span>
+                <span><%= Date.parse(memory[:date]).strftime('%B %d, %Y') %></span>
+              </div>
+              
+              <h3 class="font-playfair text-2xl font-bold text-rose-800 mb-3">
+                <%= memory[:title] %>
+              </h3>
+              
+              <p class="font-lato text-rose-700/80 leading-relaxed">
+                <%= memory[:description] %>
+              </p>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <!-- Bottom CTA -->
+  <div class="text-center mt-16">
+    <%= link_to letter_path, class: "group inline-flex items-center gap-3 bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-600 hover:to-pink-600 text-white font-semibold px-8 py-4 rounded-full shadow-lg shadow-rose-300/50 transition-all duration-300 hover:scale-105" do %>
+      <span>Read My Letter to You</span>
+      <span class="text-xl">💌</span>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 z-40 bg-white/80 backdrop-blur-md shadow-sm">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <%= link_to root_path, class: "flex items-center gap-2 group" do %>
+        <span class="text-2xl">💕</span>
+        <span class="font-dancing text-xl text-rose-700 group-hover:text-rose-800 transition-colors">NK story</span>
+      <% end %>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-8">
+        <%= link_to "Home", root_path, class: "font-lato text-rose-700 hover:text-rose-900 transition-colors #{request.path == root_path ? 'font-semibold' : ''}" %>
+
+        <%= link_to "Love Letter", letter_path, class: "hidden font-lato text-rose-700 hover:text-rose-900 transition-colors #{request.path == letter_path ? 'font-semibold' : ''}" %>
+        <%= link_to "Gallery", gallery_path, class: "hidden font-lato text-rose-700 hover:text-rose-900 transition-colors #{request.path == gallery_path ? 'font-semibold' : ''}" %>
+        <%= link_to surprise_path, class: "hidden flex items-center gap-1 font-lato text-rose-700 hover:text-rose-900 transition-colors #{request.path == surprise_path ? 'font-semibold' : ''}" do %>
+          <span>Surprise</span>
+          <span class="text-sm">🎁</span>
+        <% end %>
+      </div>
+      
+      <!-- Mobile Menu Button -->
+      <button class="hidden text-rose-700 hover:text-rose-900" data-controller="mobile-menu" data-action="click->mobile-menu#toggle">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="md:hidden hidden bg-white/95 backdrop-blur-md border-t border-rose-100" data-mobile-menu-target="menu">
+    <div class="px-4 py-4 space-y-3">
+      <%= link_to "Home", root_path, class: "block py-2 font-lato text-rose-700 hover:text-rose-900" %>
+      <%= link_to "Our Story", story_path, class: "block py-2 font-lato text-rose-700 hover:text-rose-900" %>
+      <%= link_to "Love Letter", letter_path, class: "block py-2 font-lato text-rose-700 hover:text-rose-900" %>
+      <%= link_to "Gallery", gallery_path, class: "block py-2 font-lato text-rose-700 hover:text-rose-900" %>
+      <%= link_to "Surprise 🎁", surprise_path, class: "block py-2 font-lato text-rose-700 hover:text-rose-900" %>
+    </div>
+  </div>
+</nav>
+
+<!-- Spacer for fixed nav -->
+<div class="h-16"></div>

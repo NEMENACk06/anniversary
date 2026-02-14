@@ -1,0 +1,86 @@
+<%= render 'shared/navigation' %>
+
+<div class="min-h-screen py-10 px-8 flex items-center justify-center">
+  <div class="max-w-2xl w-full animate-fade-in">
+    <!-- Letter Container -->
+    <div class="relative">
+      <!-- Paper Effect -->
+      <div class="absolute inset-0 bg-amber-50 rounded-3xl transform rotate-1 shadow-lg"></div>
+      <div class="absolute inset-0 bg-amber-100/50 rounded-3xl transform -rotate-1 shadow-lg"></div>
+      
+      <!-- Main Letter -->
+      <div class="relative bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl p-8 md:p-12 shadow-2xl border border-amber-200/50" data-controller="typewriter">
+        <!-- Decorative Corner -->
+        <div class="absolute top-4 right-4 text-3xl opacity-30">💕</div>
+        <div class="absolute bottom-4 left-4 text-3xl opacity-30">💕</div>
+        
+        <!-- Letter Content -->
+        <div class="relative z-10">
+          <!-- Date -->
+          <p class="font-dancing text-rose-600 text-xl mb-6 text-right">
+            February 14, 2026
+          </p>
+          
+          <!-- Greeting -->
+          <p class="font-dancing text-3xl md:text-4xl text-rose-800 mb-8">
+            My Dearest Love,
+          </p>
+          
+          <!-- Letter Body -->
+          <div class="font-lato text-lg text-rose-900/80 leading-relaxed space-y-6" data-typewriter-target="content">
+            <p>
+              As I write these words, my heart is overflowing with gratitude and love for everything we've shared over these five incredible years.
+            </p>
+            
+            <p>
+              From the moment I first saw you, I knew there was something special about you. Little did I know that you would become my best friend, my confidant, my partner in every adventure, and the love of my life.
+            </p>
+            
+            <p>
+              Thank you for every laugh we've shared, every tear you've wiped away, every dream we've built together. Thank you for being patient when I'm difficult, for celebrating my wins as if they were your own, and for making even the ordinary moments feel extraordinary.
+            </p>
+            
+            <p>
+              You are my peace when the world feels chaotic. You are my sunshine on cloudy days. You are my home, no matter where we are.
+            </p>
+            
+            <p class="text-xl font-medium text-rose-700">
+              I promise to love you more with each passing day, to stand by you through every storm, and to cherish every moment we have together.
+            </p>
+            
+            <p>
+              Here's to five beautiful years, and to a lifetime of love still to come.
+            </p>
+          </div>
+          
+          <!-- Closing -->
+          <div class="mt-10 text-right">
+            <p class="font-dancing text-2xl text-rose-700 mb-2">
+              Forever and always yours,
+            </p>
+            <p class="font-dancing text-4xl text-rose-800">
+              With All My Love ❤️
+            </p>
+          </div>
+        </div>
+        
+        <!-- Decorative Line -->
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2">
+          <div class="flex items-center gap-2">
+            <div class="h-px w-12 bg-rose-300"></div>
+            <span class="text-rose-400">✦</span>
+            <div class="h-px w-12 bg-rose-300"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="flex justify-center gap-4 mt-12">
+      <%= link_to gallery_path, class: "group inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm text-rose-600 font-semibold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105" do %>
+        <span>View Our Gallery</span>
+        <span>📸</span>
+      <% end %>
+    </div>
+  </div>
+</div>
