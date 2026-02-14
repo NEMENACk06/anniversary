@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: valentine
+      POSTGRES_PASSWORD: valentine_password
+      POSTGRES_DB: valentine_app_production
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U valentine"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: production
+      POSTGRES_HOST: db
+      POSTGRES_USER: valentine
+      POSTGRES_PASSWORD: valentine_password
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-generateasecretkeyhere123456789012345678901234567890}
+      RAILS_SERVE_STATIC_FILES: "true"
+      RAILS_LOG_TO_STDOUT: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: bash -c "bundle exec rails db:prepare && bundle exec rails server -b 0.0.0.0"
+
+volumes:
+  postgres_data:
